@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marcador de Rummy</title>
+<meta name="description" content="Marcador para el Rummy de fichas">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Rummy">
+<meta name="theme-color" content="#0f5c63">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fredoka:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--felt:light-dark(#0f5c63,#082a2e);--felt2:light-dark(#0b4a50,#0d393e);--card:light-dark(#fff,#143f45);--ink:light-dark(#14262a,#f2f7f6);--soft:light-dark(#52666a,#a9c2c2);--line:light-dark(#d5dfdf,#2c5a60);--red:light-dark(#c8202b,#ff8a8a);--lead:#ffcf3f;--leadink:#2b2000}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--felt);color:#fff;font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3,.num{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:600;line-height:1.05}
+.num{font-variant-numeric:tabular-nums lining-nums}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:48px;padding:10px 18px;font-weight:700;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--lead);outline-offset:2px}
+.main{background:var(--lead);color:var(--leadink)}.quiet{background:var(--felt2);color:#fff}
+[hidden],.ro .edit{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="fan" viewBox="0 0 224 150"><path d="M14 40h196l6 84H8z" fill="#1450b8"/><path d="M14 40h196l.5 7H13.500z" fill="#3b78e0"/><g transform="translate(40 72) rotate(0) scale(1)"><rect x="-21" y="-33" width="46" height="72" rx="8" fill="#04191c" opacity=".35"/><rect x="-23" y="-36" width="46" height="72" rx="8" fill="#cfd8d8"/><rect x="-23" y="-36" width="46" height="68" rx="8" fill="#fff"/><text y="4" font-family="Fredoka,Arial Rounded MT Bold,sans-serif" font-weight="600" text-anchor="middle" font-size="34" fill="#15191c">7</text><circle cy="18" r="6.500" fill="#e4eaea"/><path d="M-6.500 18a6.500 6.500 0 0 1 13 0" fill="none" stroke="#bcc8c8" stroke-width="1.500"/></g><g transform="translate(88 72) rotate(0) scale(1)"><rect x="-21" y="-33" width="46" height="72" rx="8" fill="#04191c" opacity=".35"/><rect x="-23" y="-36" width="46" height="72" rx="8" fill="#cfd8d8"/><rect x="-23" y="-36" width="46" height="68" rx="8" fill="#fff"/><text y="4" font-family="Fredoka,Arial Rounded MT Bold,sans-serif" font-weight="600" text-anchor="middle" font-size="34" fill="#d3202c">7</text><circle cy="18" r="6.500" fill="#e4eaea"/><path d="M-6.500 18a6.500 6.500 0 0 1 13 0" fill="none" stroke="#bcc8c8" stroke-width="1.500"/></g><g transform="translate(136 72) rotate(0) scale(1)"><rect x="-21" y="-33" width="46" height="72" rx="8" fill="#04191c" opacity=".35"/><rect x="-23" y="-36" width="46" height="72" rx="8" fill="#cfd8d8"/><rect x="-23" y="-36" width="46" height="68" rx="8" fill="#fff"/><text y="4" font-family="Fredoka,Arial Rounded MT Bold,sans-serif" font-weight="600" text-anchor="middle" font-size="34" fill="#1489c9">7</text><circle cy="18" r="6.500" fill="#e4eaea"/><path d="M-6.500 18a6.500 6.500 0 0 1 13 0" fill="none" stroke="#bcc8c8" stroke-width="1.500"/></g><g transform="translate(184 72) rotate(0) scale(1)"><rect x="-21" y="-33" width="46" height="72" rx="8" fill="#04191c" opacity=".35"/><rect x="-23" y="-36" width="46" height="72" rx="8" fill="#cfd8d8"/><rect x="-23" y="-36" width="46" height="68" rx="8" fill="#fff"/><text y="4" font-family="Fredoka,Arial Rounded MT Bold,sans-serif" font-weight="600" text-anchor="middle" font-size="34" fill="#ee8a12">7</text><circle cy="18" r="6.500" fill="#e4eaea"/><path d="M-6.500 18a6.500 6.500 0 0 1 13 0" fill="none" stroke="#bcc8c8" stroke-width="1.500"/></g><path d="M7 103h210l4 30a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#1c5fd0"/><path d="M7 103h210l1 7H6z" fill="#4c8af0"/></symbol><symbol id="ico" viewBox="0 0 120 120"><g transform="translate(41 60) rotate(-13) scale(1.15)"><rect x="-21" y="-33" width="46" height="72" rx="8" fill="#04191c" opacity=".35"/><rect x="-23" y="-36" width="46" height="72" rx="8" fill="#cfd8d8"/><rect x="-23" y="-36" width="46" height="68" rx="8" fill="#f3f7f7"/><text y="4" font-family="Fredoka,Arial Rounded MT Bold,sans-serif" font-weight="600" text-anchor="middle" font-size="34" fill="#1489c9">7</text><circle cy="18" r="6.500" fill="#e4eaea"/><path d="M-6.500 18a6.500 6.500 0 0 1 13 0" fill="none" stroke="#bcc8c8" stroke-width="1.500"/></g><g transform="translate(79 62) rotate(11) scale(1.15)"><rect x="-21" y="-33" width="46" height="72" rx="8" fill="#04191c" opacity=".35"/><rect x="-23" y="-36" width="46" height="72" rx="8" fill="#cfd8d8"/><rect x="-23" y="-36" width="46" height="68" rx="8" fill="#fff"/><text y="4" font-family="Fredoka,Arial Rounded MT Bold,sans-serif" font-weight="600" text-anchor="middle" font-size="34" fill="#d3202c">13</text><circle cy="18" r="6.500" fill="#e4eaea"/><path d="M-6.500 18a6.500 6.500 0 0 1 13 0" fill="none" stroke="#bcc8c8" stroke-width="1.500"/></g></symbol>
+<symbol id="crown" viewBox="0 0 24 20"><path fill="currentColor" d="M2 4l5.500 5L12 1l4.500 8L22 4l-2 12H4z"/></symbol>
+</defs></svg>
+
+<style>
+#app{max-width:640px;margin:auto;padding:16px 16px 120px}
+.top{display:flex;align-items:center;gap:12px;min-height:56px;margin-bottom:18px}
+.top h1{font-size:32px;flex:1;overflow-wrap:anywhere}
+.logo{width:60px;height:60px;border-radius:15px;background:var(--felt2);padding:3px;flex:none}
+.icon{width:48px;padding:0;flex:none;font-size:24px;line-height:1}
+.note{background:var(--felt2);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:15px}
+.empty{text-align:center;padding:12px 0}.empty svg{width:min(88%,340px);aspect-ratio:224/150}
+.empty h2{font-size:32px;margin:6px 0 10px}.empty p{max-width:34ch;margin:0 auto 22px}
+.comp{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:12px;font-weight:400;box-shadow:0 4px 0 var(--felt2)}
+.comp h2{font-size:23px;margin-bottom:2px;overflow-wrap:anywhere}.comp small{font-size:14px;color:var(--soft)}
+.mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.mini span{border:1px solid var(--line);border-radius:9px;padding:4px 10px;font-weight:600;overflow-wrap:anywhere}.mini .l{background:var(--lead);border-color:var(--lead);color:var(--leadink)}
+.mini svg{width:16px;height:14px;margin-right:5px;vertical-align:-1px}
+.fin{display:block;margin-top:12px}.fin>span{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 12px;font-weight:600;overflow-wrap:anywhere}.fin>span+span:not(.l){border-top:1px solid var(--line)}
+.fin .num{font-size:22px}.fin .l{background:var(--lead);color:var(--leadink);border-radius:10px}.fin svg{width:16px;height:14px;margin-right:6px;vertical-align:-1px}
+.sub{margin:-8px 0 16px;font-size:15px}
+.win{text-align:center;padding:0 0 18px}.win svg{width:200px;height:150px}.win h2{font-size:36px;overflow-wrap:anywhere}
+.p{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 14px;background:var(--card);color:var(--ink);border-radius:16px;padding:14px 18px 20px;margin-bottom:10px;box-shadow:0 4px 0 var(--felt2)}
+.p b{font-size:20px;display:block;overflow-wrap:anywhere;line-height:1.2}.p i{font-style:normal;font-size:15px;color:var(--soft)}
+.p .num{font-size:52px}
+.p u{position:absolute;left:0;bottom:0;height:7px;background:var(--red);transition:width .3s}
+.p::after{content:"";position:absolute;inset:auto 0 0;height:7px;background:var(--line);z-index:0}.p u{z-index:1}
+.p.l{background:var(--lead);color:var(--leadink)}.p.l i{color:var(--leadink);font-weight:600}.p.l::after{background:#e0ab12}.p.l u{background:var(--leadink)}
+.p.l svg{width:20px;height:17px;vertical-align:-1px;margin-right:6px}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:26px 0 8px}.sec h2{font-size:24px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;background:var(--card);color:var(--ink);border-radius:16px;overflow:hidden}
+th,td{padding:12px 4px;text-align:center;font-size:16px}th{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+th:first-child,td:first-child{width:52px;color:var(--soft);padding:0}tr+tr,tbody tr{border-top:1px solid var(--line)}
+td .num{font-size:21px}td.z .num{display:inline-block;min-width:36px;border-radius:9px;background:var(--lead);color:var(--leadink);padding:5px 6px}
+td button{background:none;width:100%;padding:0;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.bar{position:fixed;inset:auto 0 0;padding:12px 16px max(16px,env(safe-area-inset-bottom,0px));background:var(--felt)}
+.bar div{max-width:608px;margin:auto;display:flex;gap:10px}.bar button{flex:1;min-height:56px;font-size:18px}
+</style>
+<main id="app"><div class="top"><svg class="logo"><use href="#ico"/></svg><h1>Rummy</h1></div><p class="note" id="wait">Cargando competiciones…</p></main>
+<div class="bar" id="bar" hidden></div>
+
+<style>
+dialog{border:0;padding:20px 18px 24px;width:min(100%,560px);max-width:none;max-height:100dvh;overflow:auto;margin:0 auto auto;border-radius:0 0 22px 22px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#04191ccc}
+dialog .top{margin-bottom:10px}dialog h2{font-size:27px;flex:1}
+.plain{background:light-dark(#e6eeed,#0d3035);color:var(--ink)}
+label{display:block;font-weight:600;margin:14px 0 5px}
+input{width:100%;min-height:50px;font-size:18px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:light-dark(#fff,#0d3035);color:var(--ink)}
+input::placeholder{color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.chips button{padding:8px 0}
+.r{display:grid;grid-template-columns:1fr 92px 98px;gap:8px;align-items:center;padding:9px 10px;border-radius:14px;margin-bottom:6px}
+.r label{margin:0;font-size:18px;overflow-wrap:anywhere;line-height:1.15}.r input{text-align:center;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:26px;padding:2px}
+.r button{padding:8px 4px}.r.w{background:var(--lead);color:var(--leadink)}.r.w input{background:#fff6d6;color:var(--leadink);border-color:#e0ab12}.r.w button{background:var(--leadink);color:var(--lead)}
+.err{color:var(--red);font-weight:600;min-height:24px;margin:10px 0}
+.go{width:100%;min-height:56px;font-size:18px}.del{width:100%;background:none;color:var(--red);margin-top:8px}
+.hint{color:var(--soft);font-size:15px}
+#toast{position:fixed;left:16px;right:16px;top:14px;max-width:480px;margin:auto;background:#fff;color:#14262a;border-radius:12px;padding:13px 16px;font-weight:600;box-shadow:0 6px 20px #0006;z-index:5}
+</style>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script type="module">
+const $=i=>document.getElementById(i),app=$('app'),bar=$('bar'),dlg=$('dlg');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const crown='<svg aria-hidden="true"><use href="#crown"/></svg>';
+let comps=null,store=null,local=false,readOnly=false,slow=false,sheet=null,toastT;
+
+function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,3500)}
+
+/* ---------- Datos ---------- */
+const merge=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]=='object'&&!Array.isArray(b[k])?merge(o[k]||{},b[k]):b[k];return o};
+function localStore(){
+  const K='rummy-competiciones';let d={};try{d=JSON.parse(localStorage.getItem(K))||{}}catch{}
+  const save=async()=>{got(Object.entries(d).map(([id,v])=>({id,...v})));try{localStorage.setItem(K,JSON.stringify(d))}catch{}};
+  got(Object.entries(d).map(([id,v])=>({id,...v})));
+  return{set:(i,v)=>(d[i]=v,save()),update:(i,v)=>(d[i]=merge(d[i],v),save()),delete:i=>(delete d[i],save())};
+}
+const queue={};
+const write=(op,id,v)=>queue[id]=(queue[id]||Promise.resolve()).catch(()=>{}).then(()=>store[op](id,v));
+function got(list){comps=list;render()}
+
+async function connect(){
+  const c=window.claude;
+  const t=setTimeout(()=>{slow=true;render()},10000);
+  const db=c?.use?await c.use('db').catch(()=>null):null;
+  if(!db){clearTimeout(t);slow=false;local=true;store=localStore();return}
+  const col=db.collection('competitions');
+  store={set:(i,v)=>col.doc(i).set(v),update:(i,v)=>col.doc(i).update(v),delete:i=>col.doc(i).delete()};
+  col.onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(t);slow=false}
+    if(s.metadata.fromCache&&s.empty&&!comps)return;
+    got(s.docs.map(d=>({id:d.id,...d.data()})))},
+   ()=>{clearTimeout(t);slow=true;render()});
+  const u=await c.use('user').catch(()=>null);
+  if(u&&await u.can?.('data.write').catch(()=>null)===false){readOnly=true;document.body.classList.add('ro');render()}
+}
+
+/* ---------- Cálculos ---------- */
+function calc(c){
+  const players=Array.isArray(c.players)?c.players:[];
+  const rounds=Object.entries(c.rounds||{}).filter(([,r])=>r&&r.scores).map(([id,r])=>({id,...r})).sort((a,b)=>a.at-b.at);
+  const rows=players.map(p=>({...p,total:rounds.reduce((s,r)=>s+(Number(r.scores[p.id])||0),0),wins:rounds.filter(r=>r.scores[p.id]===0).length}));
+  const sum={};let end=null;
+  for(const r of rounds){for(const p of players)sum[p.id]=(sum[p.id]||0)+(Number(r.scores[p.id])||0);if(!end&&players.some(p=>sum[p.id]>=c.limit))end=r.at}
+  const min=Math.min(...rows.map(r=>r.total));
+  rows.forEach(r=>r.lead=rounds.length>0&&r.total===min);
+  rows.sort((a,b)=>a.total-b.total);
+  return{players,rounds,rows,leads:rows.filter(r=>r.lead),done:!!end,end};
+}
+const names=l=>l.map(p=>p.name).join(l.length>2?', ':' y ');
+const fecha=t=>new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+const partidas=n=>n===1?'1 partida':n+' partidas';
+const current=()=>comps?.find(c=>'#'+c.id===location.hash);
+
+/* ---------- Pantallas ---------- */
+function render(){
+  const notes=(slow?'<p class="note">No se puede conectar ahora mismo. Lo que ves puede no estar al día.</p>':'')
+   +(local?'<p class="note">Las competiciones se guardan solo en este dispositivo.</p>':'')
+   +(readOnly?'<p class="note">Puedes ver las competiciones, pero no apuntar puntos. Para apuntar, pide que te inviten como editor.</p>':'');
+  const head='<div class="top"><svg class="logo" role="img" aria-label="Dos fichas de Rummy"><use href="#ico"/></svg><h1>Rummy</h1></div>';
+  if(!comps){app.innerHTML=head+(notes||'<p class="note">Cargando competiciones…</p>');bar.hidden=true;return}
+  if(/^#c-/.test(location.hash))return detail(current(),notes);
+  const list=comps.map(c=>({c,k:calc(c)}));
+  const live=list.filter(x=>!x.k.done).sort((a,b)=>(b.c.createdAt||0)-(a.c.createdAt||0)),old=list.filter(x=>x.k.done).sort((a,b)=>b.k.end-a.k.end);
+  const empty=`<div class="empty"><svg aria-hidden="true"><use href="#fan"/></svg><h2>¿Quién juega hoy?</h2><p>Crea una competición con 2, 3 o 4 jugadores y apunta los puntos de cada partida.</p></div>`;
+  app.innerHTML=head+notes+(live.length?(old.length?'<div class="sec"><h2>En juego</h2></div>':'')+live.map(({c,k})=>`<button class="comp" data-open="${esc(c.id)}"><h2>${esc(c.name)}</h2>
+   <small>Hasta ${esc(c.limit)} puntos · ${partidas(k.rounds.length)}</small>
+   <div class="mini">${k.rows.map(r=>`<span class="${r.lead?'l':''}">${r.lead?crown:''}${esc(r.name)} ${r.total}</span>`).join('')}</div></button>`).join(''):old.length?'':empty)
+  +(old.length?`<div class="sec"><h2>Terminadas</h2></div>`+old.map(({c,k})=>`<button class="comp" data-open="${esc(c.id)}"><h2>${esc(c.name)}</h2>
+   <small>Terminó el ${fecha(k.end)} · ${partidas(k.rounds.length)}</small>
+   <span class="fin">${k.rows.map(r=>`<span class="${r.lead?'l':''}"><span>${r.lead?crown:''}${esc(r.name)}${r.lead?(k.leads.length>1?' · empate':' · ganó'):''}</span><span class="num">${r.total}</span></span>`).join('')}</span></button>`).join(''):'');
+  setBar('<button class="main" data-act="new">Nueva competición</button>');
+}
+function setBar(h){bar.innerHTML='<div>'+h+'</div>';bar.hidden=readOnly}
+
+function detail(c,notes){
+  const back='<button class="icon quiet" data-act="home" aria-label="Volver a las competiciones">‹</button>';
+  if(!c){app.innerHTML=`<div class="top">${back}<h1>Rummy</h1></div><p class="note">Esta competición ya no existe.</p>`;bar.hidden=true;return}
+  const k=calc(c),tie=k.leads.length>1;
+  app.innerHTML=`<div class="top">${back}<h1>${esc(c.name)}</h1><button class="quiet edit" data-act="edit">Editar</button></div>${notes}`
+  +(k.done?`<div class="win"><svg aria-hidden="true"><use href="#fan"/></svg><h2>${tie?'Empate: '+esc(names(k.leads)):'Gana '+esc(k.leads[0].name)}</h2><p>Terminó el ${fecha(k.end)}</p></div>`
+    :`<p class="sub">Termina cuando alguien llegue a ${esc(c.limit)} puntos. Gana quien tenga menos.</p>`)
+  +k.rows.map(r=>`<div class="p ${r.lead?'l':''}"><div><b>${r.lead?crown:''}${esc(r.name)}</b><i>${r.lead?(k.done?(tie?'Empate':'Ganador'):(tie?'Empate en cabeza':'Va ganando')):r.total>=c.limit?'Ha llegado al límite':'A '+(c.limit-r.total)+' del límite'} · ${r.wins===1?'1 ganada':r.wins+' ganadas'}</i></div><span class="num">${r.total}</span><u style="width:${Math.min(100,100*r.total/c.limit)}%"></u></div>`).join('')
+  +(k.rounds.length?`<div class="sec"><h2>Partidas</h2><button class="quiet" data-act="copy">Copiar resultado</button></div>
+   <table><thead><tr><th><span class="sr">Partida</span></th>${k.players.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${k.rounds.map((r,i)=>[r,i]).reverse().map(([r,i])=>`<tr><td>${readOnly?i+1:`<button data-round="${esc(r.id)}" aria-label="Corregir la partida ${i+1}">${i+1}</button>`}</td>${k.players.map(p=>{const v=Number(r.scores[p.id])||0;return`<td class="${v===0?'z':''}"><span class="num">${v}</span></td>`}).join('')}</tr>`).join('')}</tbody></table>${readOnly?'':'<p style="margin-top:10px;font-size:15px">Toca el número de una partida para corregirla.</p>'}`:'');
+  setBar(k.done?'<button class="main" data-act="again">Jugar la revancha</button>':'<button class="main" data-act="round">Apuntar partida</button>');
+}
+
+/* ---------- Formularios: sheet guarda el borrador ---------- */
+const field=(id,label,ph='')=>`<label for="${id}">${label}</label><input id="${id}" maxlength="24" autocomplete="off" list="known" placeholder="${ph}" value="${esc(sheet.v[id])}">`;
+function openSheet(s){sheet=s;drawSheet();if(!dlg.open)dlg.showModal()}
+function closeSheet(){sheet=null;if(dlg.open)dlg.close()}
+function drawSheet(){
+  const s=sheet,c=comps?.find(x=>x.id===s.id);
+  const head=t=>`<form id="f" novalidate><div class="top"><h2 id="dt">${t}</h2><button type="button" class="icon plain" data-act="close" aria-label="Cerrar">×</button></div>`;
+  const foot=(go,del)=>`<p class="err" id="err" role="alert">${esc(s.err)}</p><button class="main go">${go}</button>${del?`<button type="button" class="del" data-act="del">${del}</button>`:''}</form>`;
+  if(s.kind==='comp'){
+    const known=[...new Set((comps||[]).flatMap(x=>(x.players||[]).map(p=>p.name)))];
+    dlg.innerHTML=head(s.isNew?'Nueva competición':'Editar competición')
+    +`<label for="name">Nombre</label><input id="name" maxlength="40" autocomplete="off" placeholder="Por ejemplo, Navidad 2026" value="${esc(s.v.name)}">
+    <div class="two">${Array.from({length:s.fixed||4},(_,i)=>`<div>${field('p'+(i+1),'Jugador '+(i+1),i>1&&!s.fixed?'Opcional':'')}</div>`).join('')}</div>
+    <label for="limit">Puntuación máxima</label><input id="limit" inputmode="numeric" maxlength="5" autocomplete="off" value="${esc(s.v.limit)}">
+    <div class="chips">${[100,200,300,500].map(n=>`<button type="button" class="plain" data-lim="${n}">${n}</button>`).join('')}</div>
+    <datalist id="known">${known.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`
+    +foot(s.isNew?'Crear competición':'Guardar cambios',s.isNew?'':'Eliminar competición');
+  }else{
+    dlg.innerHTML=head(s.isNew?'Apuntar partida':'Corregir partida')
+    +`<p class="hint" style="margin-bottom:12px">Marca quién ha ganado y escribe los puntos que los demás tienen sin bajar.</p>`
+    +(c?.players||[]).map(p=>`<div class="r" data-row="${esc(p.id)}"><label for="s-${esc(p.id)}">${esc(p.name)}</label><input id="s-${esc(p.id)}" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(s.v['s-'+p.id])}"><button type="button" class="plain" data-win="${esc(p.id)}">Ganó</button></div>`).join('')
+    +foot('Guardar partida',s.isNew?'':'Eliminar partida');
+    paintWin();
+  }
+}
+function paintWin(){dlg.querySelectorAll('.r').forEach(r=>{const w=r.dataset.row===sheet.winner,i=r.querySelector('input'),b=r.querySelector('button');
+  r.classList.toggle('w',w);i.readOnly=w;i.value=w?'0':sheet.v[i.id]||'';b.setAttribute('aria-pressed',w);b.textContent=w?'Ganador':'Ganó'})}
+function fail(t,id){sheet.err=t;$('err').textContent=t;if(id)$(id)?.focus()}
+
+function send(op,id,v,draft){
+  closeSheet();
+  write(op,id,v).catch(()=>{const m='No se ha podido guardar. Revisa la conexión e inténtalo otra vez.';
+    if(draft&&!sheet)openSheet({...draft,err:m});else toast(m)});
+}
+function submitComp(){
+  const s=sheet,v=s.v,name=(v.name||'').trim(),limit=Number(v.limit);
+  const ps=Array.from({length:s.fixed||4},(_,i)=>({id:'p'+(i+1),name:(v['p'+(i+1)]||'').trim()}));
+  const players=ps.filter(p=>p.name).map((p,i)=>s.fixed?{id:s.ids[ps.indexOf(p)],name:p.name}:{id:'p'+(i+1),name:p.name});
+  if(!name)return fail('Ponle un nombre a la competición.','name');
+  if(s.fixed&&players.length<s.fixed)return fail('Todos los jugadores necesitan un nombre.',ps.find(p=>!p.name).id);
+  if(players.length<2)return fail('Hacen falta al menos 2 jugadores.',ps.find(p=>!p.name).id);
+  if(new Set(players.map(p=>p.name.toLowerCase())).size<players.length)return fail('Hay dos jugadores con el mismo nombre.');
+  if(!/^\d+$/.test(v.limit)||limit<1)return fail('Escribe la puntuación máxima con un número mayor que 0.','limit');
+  if(s.isNew){send('set',s.id,{name,players,limit,rounds:{},createdAt:Date.now()},s);location.hash=s.id}
+  else send('update',s.id,{name,players,limit},s);
+}
+function submitRound(){
+  const s=sheet,c=comps.find(x=>x.id===s.id);if(!c)return fail('Esta competición ya no existe.');
+  const zero=c.players.filter(p=>/^0+$/.test(s.v['s-'+p.id]||''));
+  if(!s.winner&&zero.length===1){s.winner=zero[0].id;paintWin()}
+  if(!s.winner)return fail('Marca quién ha ganado la partida.');
+  const scores={};
+  for(const p of c.players){const t=s.v['s-'+p.id]||'';
+    if(p.id===s.winner){scores[p.id]=0;continue}
+    if(!/^\d+$/.test(t)||Number(t)<1)return fail('Escribe los puntos de '+p.name+'.','s-'+p.id);
+    scores[p.id]=Number(t)}
+  send('update',s.id,{rounds:{[s.rid]:{at:s.at||Date.now(),scores}}},s);
+}
+
+/* ---------- Acciones ---------- */
+function newComp(from){const v={name:'',limit:'100'};
+  if(from){v.name=('Revancha: '+from.name.replace(/^Revancha: /,'')).slice(0,40);v.limit=String(from.limit);from.players.forEach((p,i)=>v['p'+(i+1)]=p.name)}
+  openSheet({kind:'comp',isNew:true,id:'c-'+uid(),v})}
+const acts={
+  home(){location.hash='';render()},
+  new(){newComp()},again(){newComp(current())},close:closeSheet,
+  edit(){const c=current(),n=calc(c).rounds.length,v={name:c.name,limit:String(c.limit)};c.players.forEach((p,i)=>v['p'+(i+1)]=p.name);
+    openSheet({kind:'comp',id:c.id,v,...(n?{fixed:c.players.length,ids:c.players.map(p=>p.id)}:{})})},
+  round(){openSheet({kind:'round',isNew:true,id:current().id,rid:'r'+uid(),v:{}})},
+  del(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent=sheet.kind==='comp'?'Toca otra vez: se borrará con todas sus partidas':'Toca otra vez para eliminar la partida';return}
+    if(sheet.kind==='comp'){send('delete',sheet.id);location.hash=''}else send('update',sheet.id,{rounds:{[sheet.rid]:null}})},
+  async copy(){const c=current(),k=calc(c);
+    const t=`${c.name} (hasta ${c.limit})\n`+k.rows.map(r=>`${r.name}: ${r.total}${r.lead?(k.done?' (gana)':' (va ganando)'):''}`).join('\n')+`\n${partidas(k.rounds.length)}`+(k.done?`, terminó el ${fecha(k.end)}`:'');
+    try{await navigator.clipboard.writeText(t);toast('Resultado copiado. Ya puedes pegarlo en un mensaje.')}catch{toast('Este dispositivo no permite copiar desde aquí.')}}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.act)acts[d.act](b);
+  else if(d.open){location.hash=d.open}
+  else if(d.round){const c=current(),r=c.rounds[d.round],v={};let winner;for(const p of c.players){const n=r.scores[p.id];if(n===0)winner=p.id;else v['s-'+p.id]=String(n)}
+    openSheet({kind:'round',id:c.id,rid:d.round,at:r.at,winner,v})}
+  else if(d.lim){sheet.v.limit=$('limit').value=d.lim}
+  else if(d.win){sheet.winner=sheet.winner===d.win?null:d.win;fail('');paintWin()}
+});
+dlg.addEventListener('input',e=>{if(sheet&&e.target.id)sheet.v[e.target.id]=e.target.value});
+dlg.addEventListener('submit',e=>{e.preventDefault();sheet.kind==='comp'?submitComp():submitRound()});
+dlg.addEventListener('close',()=>{if(!dlg.open)sheet=null});
+addEventListener('hashchange',()=>{if(sheet&&!sheet.isNew)closeSheet();render();scrollTo(0,0)});
+
+/* Al actualizarse la página se recupera lo que se estaba escribiendo */
+let pending=null;const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({sheet}));
+const start=d=>{pending=d?.sheet||null;const g=setInterval(()=>{if(comps||!pending){clearInterval(g);if(pending&&!sheet)openSheet(pending)}},100);connect()};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+</script>
+</body></html>
