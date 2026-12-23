@@ -1,6 +1,6 @@
 {
- "name": "Marcador de Rummy",
- "short_name": "Rummy",
+ "name": "ViRummy",
+ "short_name": "ViRummy",
  "lang": "es",
  "start_url": "./",
  "scope": "./",

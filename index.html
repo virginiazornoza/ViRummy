@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Marcador de Rummy</title>
-<meta name="description" content="Marcador para el Rummy de fichas">
+<title>ViRummy</title>
+<meta name="description" content="ViRummy, marcador para el Rummy de fichas">
 <link rel="icon" href="icono-192.png">
 <link rel="apple-touch-icon" href="icono-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="Rummy">
+<meta name="apple-mobile-web-app-title" content="ViRummy">
 <meta name="theme-color" content="#0f5c63">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fredoka:wght@600&display=swap">
 <style>
@@ -64,7 +64,7 @@ td button{background:none;width:100%;padding:0;color:var(--soft);text-decoration
 .bar{position:fixed;inset:auto 0 0;padding:12px 16px max(16px,env(safe-area-inset-bottom,0px));background:var(--felt)}
 .bar div{max-width:608px;margin:auto;display:flex;gap:10px}.bar button{flex:1;min-height:56px;font-size:18px}
 </style>
-<main id="app"><div class="top"><svg class="logo"><use href="#ico"/></svg><h1>Rummy</h1></div><p class="note" id="wait">Cargando competiciones…</p></main>
+<main id="app"><div class="top"><svg class="logo"><use href="#ico"/></svg><h1>ViRummy</h1></div><p class="note" id="wait">Cargando competiciones…</p></main>
 <div class="bar" id="bar" hidden></div>
 
 <style>
@@ -146,7 +146,7 @@ function render(){
   const notes=(slow?'<p class="note">No se puede conectar ahora mismo. Lo que ves puede no estar al día.</p>':'')
    +(local?'<p class="note">Las competiciones se guardan solo en este dispositivo.</p>':'')
    +(readOnly?'<p class="note">Puedes ver las competiciones, pero no apuntar puntos. Para apuntar, pide que te inviten como editor.</p>':'');
-  const head='<div class="top"><svg class="logo" role="img" aria-label="Dos fichas de Rummy"><use href="#ico"/></svg><h1>Rummy</h1></div>';
+  const head='<div class="top"><svg class="logo" role="img" aria-label="Dos fichas de Rummy"><use href="#ico"/></svg><h1>ViRummy</h1></div>';
   if(!comps){app.innerHTML=head+(notes||'<p class="note">Cargando competiciones…</p>');bar.hidden=true;return}
   if(/^#c-/.test(location.hash))return detail(current(),notes);
   const list=comps.map(c=>({c,k:calc(c)}));
@@ -164,7 +164,7 @@ function setBar(h){bar.innerHTML='<div>'+h+'</div>';bar.hidden=readOnly}
 
 function detail(c,notes){
   const back='<button class="icon quiet" data-act="home" aria-label="Volver a las competiciones">‹</button>';
-  if(!c){app.innerHTML=`<div class="top">${back}<h1>Rummy</h1></div><p class="note">Esta competición ya no existe.</p>`;bar.hidden=true;return}
+  if(!c){app.innerHTML=`<div class="top">${back}<h1>ViRummy</h1></div><p class="note">Esta competición ya no existe.</p>`;bar.hidden=true;return}
   const k=calc(c),tie=k.leads.length>1;
   app.innerHTML=`<div class="top">${back}<h1>${esc(c.name)}</h1><button class="quiet edit" data-act="edit">Editar</button></div>${notes}`
   +(k.done?`<div class="win"><svg aria-hidden="true"><use href="#fan"/></svg><h2>${tie?'Empate: '+esc(names(k.leads)):'Gana '+esc(k.leads[0].name)}</h2><p>Terminó el ${fecha(k.end)}</p></div>`
